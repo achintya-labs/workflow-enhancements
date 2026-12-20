@@ -116,15 +116,15 @@ function triggerDownload(data, filename) {
 }
 
 /**
- * Creates a small dark-blue button styled to sit on the right of a widget
- * title bar. Clicks are stopped from reaching the page so the portal's own
- * handlers (e.g. form submission) don't fire.
+ * Creates a small button in the portal's dark header colour, styled to sit on
+ * the right of a widget title bar. Clicks are stopped from reaching the page
+ * so the portal's own handlers (e.g. form submission) don't fire.
  * @param {string} id Element id (also used to avoid adding it twice).
  * @param {string} label Button text.
  * @param {() => void} onClickHandler Called when the button is clicked.
  * @returns {HTMLButtonElement}
  */
-function createDarkBlueButton(id, label, onClickHandler) {
+function createHeaderColorButton(id, label, onClickHandler) {
   const btn = document.createElement("button");
   btn.id = id;
   btn.type = "button";
@@ -136,17 +136,17 @@ function createDarkBlueButton(id, label, onClickHandler) {
     font-size: 12px;
     font-weight: 600;
     color: #ffffff;
-    background-color: #0d5c9e;
-    border: 1px solid #084272;
+    background-color: ${BUTTON_COLOR};
+    border: 1px solid ${BUTTON_BORDER_COLOR};
     border-radius: 3px;
     cursor: pointer;
   `;
-  // Darker shade on hover
+  // Lighter shade on hover
   btn.addEventListener("mouseenter", () => {
-    btn.style.backgroundColor = "#09477a";
+    btn.style.backgroundColor = BUTTON_HOVER_COLOR;
   });
   btn.addEventListener("mouseleave", () => {
-    btn.style.backgroundColor = "#0d5c9e";
+    btn.style.backgroundColor = BUTTON_COLOR;
   });
   btn.addEventListener("click", (e) => {
     e.preventDefault();

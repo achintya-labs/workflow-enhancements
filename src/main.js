@@ -24,6 +24,7 @@ function runAll() {
   applyRegistrationCaptchaModifications();
   injectGradeInfoButtons();
   injectStudentBasicInfoButton();
+  applyMobileFixes();
 }
 
 // The script runs at document_start, so wait for the DOM if it isn't ready

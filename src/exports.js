@@ -92,7 +92,7 @@ function injectGradeInfoButtons() {
   const table = document.getElementById(SHARED_GRID_TABLE_ID);
   if (!table) return;
 
-  const btnWithout = createDarkBlueButton(
+  const btnWithout = createHeaderColorButton(
     "iitm-download-grades-without-btn",
     "JSON (without grades)",
     () => {
@@ -101,7 +101,7 @@ function injectGradeInfoButtons() {
     }
   );
 
-  const btnWith = createDarkBlueButton(
+  const btnWith = createHeaderColorButton(
     "iitm-download-grades-with-btn",
     "JSON (with grades)",
     () => {
@@ -164,7 +164,7 @@ function injectStudentBasicInfoButton() {
   const table = document.getElementById(SHARED_GRID_TABLE_ID);
   if (!table) return;
 
-  const btnSlotJson = createDarkBlueButton(
+  const btnSlotJson = createHeaderColorButton(
     "iitm-download-slotdata-btn",
     "Download Slot Data",
     () => {

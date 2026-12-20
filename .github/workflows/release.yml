@@ -35,14 +35,14 @@ jobs:
             --channel=listed \
             --source-dir=. \
             --artifacts-dir=web-ext-artifacts \
-            --ignore-files ".github/**" ".gitignore" "README.md" "web-ext-artifacts/**"
+            --ignore-files ".github/**" ".gitignore" "README.md" "web-ext-artifacts/**" "temp/**"
 
       - name: Build source zip
         run: |
           npx --yes web-ext build \
             --source-dir=. \
             --artifacts-dir=web-ext-artifacts \
-            --ignore-files ".github/**" ".gitignore" "README.md" "web-ext-artifacts/**" \
+            --ignore-files ".github/**" ".gitignore" "README.md" "web-ext-artifacts/**" "temp/**" \
             --overwrite-dest
 
       - name: Create GitHub release

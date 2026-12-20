@@ -28,6 +28,11 @@ const SHARED_GRID_TABLE_ID = "G_ctl00xMainContentxuwgCourseDetails";
 const FAVICON_URL = "https://www.iitm.ac.in/themes/custom/iitm/favicon.ico";
 const PAGE_TITLE = "Workflow - IITM";
 
+// Colours of the download buttons: the portal's dark header colour
+const BUTTON_COLOR = "#1f262d";
+const BUTTON_HOVER_COLOR = "#2e363f";
+const BUTTON_BORDER_COLOR = "#0f1317";
+
 // Paths (lowercase) that count as the login page
 const LOGIN_PATHS = new Set([
   "/student",
