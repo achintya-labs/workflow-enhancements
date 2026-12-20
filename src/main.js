@@ -26,6 +26,8 @@ function runAll() {
   injectStudentBasicInfoButton();
   // Phone and tablet layout fixes (see mobile.js)
   applyMobileFixes();
+  // Footer linking to the source code (see footer.js)
+  applyFooter();
 }
 
 // The script runs at document_start, so wait for the DOM if it isn't ready

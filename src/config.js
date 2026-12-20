@@ -25,6 +25,9 @@ const REG_CAPTCHA_DIV = "ctl00_MainContent_divcaptcha";
 // Course table used by both the grade info and basic info pages
 const SHARED_GRID_TABLE_ID = "G_ctl00xMainContentxuwgCourseDetails";
 
+// Source code, linked from the footer
+const REPO_URL = "https://github.com/achintya-labs/workflow-enhancements";
+
 const FAVICON_URL = "https://www.iitm.ac.in/themes/custom/iitm/favicon.ico";
 const PAGE_TITLE = "Workflow - IITM";
 

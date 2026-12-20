@@ -32,6 +32,37 @@ function isMobileDevice() {
 }
 
 /**
+ * Our two stylesheets, in the order they should end up at the end of <head>.
+ */
+const OUR_STYLE_IDS = ["width-fixes-style", "mobile-fixes-style"];
+
+/**
+ * Moves our <style> elements to the very end of <head> once the page has
+ * finished loading. Our script runs while the page is still loading, so our
+ * CSS can be inserted before the portal's own stylesheets. Both use
+ * `!important`, and when two rules are equally specific the later one wins,
+ * so the portal's CSS would then beat ours (this is what pushed the user bar
+ * off to the right). Moving ours last makes ours win.
+ *
+ * They are moved together, in a fixed order, and only when they are not
+ * already the last elements. Moving them one at a time would make each one
+ * push the other out of last place and loop forever through the page observer.
+ */
+function keepStylesLast() {
+  if (!document.head || document.readyState === "loading") return;
+
+  const styles = OUR_STYLE_IDS.map((id) => document.getElementById(id)).filter(Boolean);
+  if (styles.length === 0) return;
+
+  // Already the last elements, in order? Then there is nothing to do.
+  const children = Array.from(document.head.children);
+  const tail = children.slice(children.length - styles.length);
+  if (tail.every((el, i) => el === styles[i])) return;
+
+  styles.forEach((style) => document.head.appendChild(style));
+}
+
+/**
  * Makes sure the page has a mobile viewport tag. Without it, phones render
  * the page at desktop width and shrink it to fit. Replaces any existing
  * viewport tag that doesn't use the device width.
@@ -268,7 +299,7 @@ function applyMobileStyles() {
         max-width: 150px;
       }
       /* User bar: a full-width strip under the logo, with no offset */
-      #user-nav {
+      html body #user-nav {
         float: none !important;
         position: relative !important;
         left: 0 !important;
@@ -279,7 +310,7 @@ function applyMobileStyles() {
         margin: 0 !important;
         border-top: 0 !important;
       }
-      #user-nav > ul {
+      html body #user-nav > ul {
         display: flex;
         justify-content: flex-end;
         position: static !important;
@@ -293,7 +324,7 @@ function applyMobileStyles() {
         background: #2e363f !important;
       }
       /* Square corners so the strip is flush with the screen edges */
-      #user-nav > ul > li {
+      html body #user-nav > ul > li {
         border-radius: 0 !important;
       }
       /* Never let the page scroll sideways. border-box keeps the padding
@@ -445,10 +476,15 @@ function applyWidthBasedFixes() {
 function applyMobileFixes() {
   // Width-based fixes: apply on any device
   applyWidthBasedFixes();
-  if (!isMobileDevice()) return;
+  if (!isMobileDevice()) {
+    keepStylesLast();
+    return;
+  }
   // Phones and tablets only
   applyMobileViewport();
   applyMobileStyles();
   applyMenuToggle();
   hideBrowserNotice();
+  // Last, so our stylesheets end up after the portal's (see keepStylesLast)
+  keepStylesLast();
 }
