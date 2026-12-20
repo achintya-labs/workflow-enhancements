@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Workflow Enhancements",
-  "version": "1.12.0",
+  "version": "1.12.1",
   "description": "Autofills captchas, redirects on active session error, maps Enter to Login, enables text selection/copy/paste, opens student portal in the same tab, exports GradeInfo and StudentBasicInfo JSON, and sets title and IITM favicon.",
   "icons": {
     "48": "icon.svg",
