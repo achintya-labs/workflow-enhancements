@@ -1,5 +1,15 @@
 /**
- * Mobile fixes: makes the desktop-only portal usable on phones.
+ * Mobile and tablet fixes: makes the desktop-only portal usable on small
+ * screens.
+ *
+ * What it changes, by screen width:
+ *   up to 480px   the theme's own phone layout, plus fixes (below)
+ *   up to 767px   phones: the menu is a collapsible full-width list
+ *   768px - 970px tablets: the menu is an icon rail on the left that expands
+ *   up to 970px   header and user bar are stacked so they don't overlap
+ *
+ * Everything is done with CSS and a few small DOM additions. The portal's own
+ * elements are never moved or rewritten (except hiding the Firefox notice).
  *
  * Part of the Workflow Enhancements content script. Files are loaded in the
  * order listed in manifest.json and share one scope.
@@ -42,11 +52,15 @@ function applyMobileViewport() {
 }
 
 /**
- * Adds CSS (once) that:
- *  - lets the wide course grids scroll sideways inside their own box
- *    instead of stretching the whole page,
- *  - lets the JSON export buttons wrap under the widget title instead of
+ * Adds the mobile stylesheet (once). It:
+ *  - lets wide tables and grids scroll sideways inside their own box instead
+ *    of stretching the whole page,
+ *  - lets the JSON export buttons sit under the widget title instead of
  *    floating over it,
+ *  - turns the sidebar into a collapsible menu: a full-width list on phones
+ *    and an icon rail on tablets (see applyMenuToggle for the button),
+ *  - stacks the logo and user bar so they don't overlap,
+ *  - keeps the page from scrolling sideways,
  *  - stops inputs from zooming the page when focused (needs 16px text).
  * CSS only, so the portal's own elements are not moved or changed.
  */
@@ -56,6 +70,7 @@ function applyMobileStyles() {
   const style = document.createElement("style");
   style.id = "mobile-fixes-style";
   style.textContent = `
+    /* Images never wider than the screen */
     img { max-width: 100%; height: auto; }
 
     /* Less side padding so content gets more of the narrow screen */
@@ -82,6 +97,7 @@ function applyMobileStyles() {
       min-width: 420px;
     }
 
+    /* Let the grid container and widget bodies scroll sideways with touch */
     #ctl00_MainContent_divGrid,
     .widget-content {
       overflow-x: auto !important;
@@ -89,6 +105,9 @@ function applyMobileStyles() {
       max-width: 100%;
     }
 
+    /* Widget title bar grows to fit, and our export buttons (ids starting
+       with iitm-download-) sit inline under the title instead of floating
+       right over it */
     .widget-title {
       height: auto !important;
       overflow: hidden;
@@ -143,17 +162,23 @@ function applyMobileStyles() {
         height: auto !important;
         margin: 0 !important;
       }
+      /* Show every label (the theme hides them in its icon strip), and keep
+         submenus in the normal flow */
       #sidebar > ul > li > a > span { display: inline !important; }
       #sidebar > ul ul { position: static !important; }
+      /* No left margin now that the sidebar is not beside the content */
       #content { margin-left: 0 !important; }
     }
 
     /* TABLETS (768px to 970px): an icon rail fixed to the left edge. The
        toggle button expands it to show the labels. */
     @media (min-width: 768px) and (max-width: 970px) {
+      /* Leave room for the 52px rail so it never covers the page */
       body { padding-left: 52px !important; }
       #content { margin-left: 0 !important; }
 
+      /* The rail: fixed to the left edge, full height, scrolls on its own if
+         the list is longer than the screen. Expanded, it slides over the page. */
       #sidebar {
         position: fixed !important;
         top: 0 !important;
@@ -171,6 +196,7 @@ function applyMobileStyles() {
       }
       #sidebar.iitm-menu-open { width: 250px !important; }
 
+      /* Toggle button: just the ☰ icon when collapsed, "☰ Menu" when open */
       #iitm-menu-toggle {
         display: block;
         width: 100%;
@@ -212,9 +238,11 @@ function applyMobileStyles() {
         font-size: 18px;
         margin: 0;
       }
+      /* Collapsed: hide the labels and any submenus */
       #sidebar > ul > li > a > span { display: none !important; }
       #sidebar > ul ul { display: none !important; }
 
+      /* Expanded: icons with labels beside them, left-aligned */
       #sidebar.iitm-menu-open > ul > li > a {
         text-align: left;
         padding: 12px 16px !important;
@@ -233,11 +261,13 @@ function applyMobileStyles() {
         margin-top: 0 !important;
         text-align: center;
       }
+      /* Smaller logo in the centre, with extra space above and below */
       #header a img {
         top: 0 !important;
         width: 38% !important;
         max-width: 150px;
       }
+      /* User bar: a full-width strip under the logo, with no offset */
       #user-nav {
         float: none !important;
         position: relative !important;
@@ -262,6 +292,7 @@ function applyMobileStyles() {
         border-radius: 0 !important;
         background: #2e363f !important;
       }
+      /* Square corners so the strip is flush with the screen edges */
       #user-nav > ul > li {
         border-radius: 0 !important;
       }
@@ -274,6 +305,7 @@ function applyMobileStyles() {
       }
     }
 
+    /* 16px text stops mobile browsers from zooming in when a field is focused */
     input[type='text'], input[type='password'], select, textarea {
       font-size: 16px !important;
     }
@@ -342,12 +374,14 @@ function hideBrowserNotice() {
 }
 
 /**
- * Replaces the theme's cyan page background (used between 481px and 970px
- * wide, including on the login page) with the normal dark one, and fixes the
- * login box layout at those widths. Runs on every
- * device, not only detected phones and tablets, because it is about the
- * window width. The rule is set on the root element only: a body background
- * would cover the header, which sits behind the body.
+ * Adds a second stylesheet (once) with fixes that depend only on the window
+ * width, so it runs on every device, not just detected phones and tablets:
+ *  - replaces the theme's cyan page background (used between 481px and 970px
+ *    wide, including on the login page) with the normal dark one,
+ *  - keeps the login icons on the same row as their inputs,
+ *  - widens the login box on tablets.
+ * The background is set on the root element only: a body background would
+ * cover the header, which sits behind the body.
  */
 function applyWidthBasedFixes() {
   if (document.getElementById("width-fixes-style") || !document.head) return;
@@ -355,6 +389,7 @@ function applyWidthBasedFixes() {
   const style = document.createElement("style");
   style.id = "width-fixes-style";
   style.textContent = `
+    /* Dark background instead of the theme's cyan */
     @media (min-width: 481px) and (max-width: 970px) {
       html { background: #2e363f !important; }
       body { background: transparent !important; }
@@ -402,12 +437,16 @@ function applyWidthBasedFixes() {
 }
 
 /**
- * Applies the mobile fixes, only on phones and small touch screens so the
- * desktop layout is left untouched.
+ * Applies all the mobile fixes. The width-based fixes always run. The rest
+ * runs only on phones and small touch screens so the desktop layout is left
+ * untouched. Safe to call repeatedly: every step checks whether it has
+ * already been done.
  */
 function applyMobileFixes() {
+  // Width-based fixes: apply on any device
   applyWidthBasedFixes();
   if (!isMobileDevice()) return;
+  // Phones and tablets only
   applyMobileViewport();
   applyMobileStyles();
   applyMenuToggle();

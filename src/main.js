@@ -24,6 +24,7 @@ function runAll() {
   applyRegistrationCaptchaModifications();
   injectGradeInfoButtons();
   injectStudentBasicInfoButton();
+  // Phone and tablet layout fixes (see mobile.js)
   applyMobileFixes();
 }
 
