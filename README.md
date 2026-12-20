@@ -11,6 +11,7 @@ A Firefox extension that adds QoL features to the IITM Workflow portal.
 - Opens student login on same page instead of a seperate window
 - Allows exporting courses/grades and current semester courses as JSON
 - Sets a clear page title (Workflow-IITM) with the IITM favicon
+- Cleaned up the view for mobile and tablet
 
 ## Privacy
 

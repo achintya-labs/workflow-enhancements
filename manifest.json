@@ -15,7 +15,8 @@
           "none"
         ]
       }
-    }
+    },
+    "gecko_android": {}
   },
   "content_scripts": [
     {
