@@ -37,6 +37,8 @@ jobs:
         with:
           node-version: 22
 
+      # --approval-timeout=0: submit and exit. Without it web-ext waits for
+      # Mozilla's review (hours to days) and then fails the job.
       - name: Submit to AMO (listed)
         env:
           WEB_EXT_API_KEY: ${{ secrets.AMO_JWT_ISSUER }}
@@ -44,6 +46,7 @@ jobs:
         run: |
           npx --yes web-ext sign \
             --channel=listed \
+            --approval-timeout=0 \
             --source-dir=. \
             --artifacts-dir=web-ext-artifacts \
             --ignore-files ".github/**" ".gitignore" "README.md" "web-ext-artifacts/**" "temp/**"
