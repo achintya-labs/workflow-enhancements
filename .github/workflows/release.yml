@@ -12,7 +12,18 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # actions/checkout starts every repo as SHA-1, so it cannot fetch a repo
+      # that uses SHA-256 object IDs. Download the tagged source as an archive
+      # instead, which does not depend on the object format.
+      - name: Download source for this tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -fsSL \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/tarball/$GITHUB_REF_NAME" \
+            | tar -xz --strip-components=1
 
       - name: Check tag matches manifest version
         run: |
@@ -50,4 +61,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$GITHUB_REF_NAME" web-ext-artifacts/*.zip \
+            --repo "$GITHUB_REPOSITORY" \
             --title "$GITHUB_REF_NAME" --generate-notes
