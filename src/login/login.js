@@ -1,13 +1,10 @@
 /**
- * Login and registration page captcha handling, active-session redirect and Enter-to-login.
+ * Login page changes: random captcha text sent instead of the real captcha
+ * (the captcha fields are hidden), "Remember me" removed.
  *
  * Part of the Workflow Enhancements content script. Files are loaded in the
  * order listed in manifest.json and share one scope.
  */
-
-// ---------------------------------------------------------------------------
-// 2. Login page: captcha autofill and active-session redirect
-// ---------------------------------------------------------------------------
 
 /**
  * Login page only (/student/ and /student/Authenticate.aspx).
@@ -106,67 +103,4 @@ function hideLoginCaptcha() {
     "#" + LOGIN_CAPTCHA_TEXT_DIV + ", #" + LOGIN_CAPTCHA_VALID_DIV +
     " { display: none !important; }";
   (document.head || document.documentElement).appendChild(style);
-}
-
-// ---------------------------------------------------------------------------
-// 3. Login page: Enter key logs in
-// ---------------------------------------------------------------------------
-
-/**
- * Fixes the Enter key on the login page. By default it triggers the
- * "refresh captcha" button. Pressing Enter in the username, password or
- * captcha field now clicks Login instead.
- */
-function setupEnterKeyHandler() {
-  window.addEventListener(
-    "keydown",
-    (e) => {
-      if (!isLoginPage()) return;
-      if (e.key === "Enter") {
-        const target = e.target;
-        if (
-          target &&
-          (target.id === "txtUserName" ||
-            target.id === "txtPassword" ||
-            target.id === LOGIN_INPUT_ID)
-        ) {
-          e.preventDefault();
-          e.stopPropagation();
-
-          // Make sure the captcha is filled in before submitting
-          applyLoginModifications();
-          const loginBtn = document.getElementById(LOGIN_BTN_ID);
-          if (loginBtn) {
-            loginBtn.click();
-          }
-        }
-      }
-    },
-    true
-  );
-}
-
-// ---------------------------------------------------------------------------
-// 4. Registration page: captcha autofill
-// ---------------------------------------------------------------------------
-
-/**
- * Course registration page only (/student/RegistrationCoursesNew.aspx).
- * Fills the captcha input from the captcha text and hides the captcha block.
- */
-function applyRegistrationCaptchaModifications() {
-  if (!isRegistrationCoursesPage()) return;
-
-  const captchaEl = document.getElementById(REG_CAPTCHA_ID);
-  const inputEl = document.getElementById(REG_INPUT_ID);
-  const captchaDiv = document.getElementById(REG_CAPTCHA_DIV);
-
-  if (captchaEl && inputEl) {
-    const value = (captchaEl.textContent || "").trim();
-    fillAndDispatch(inputEl, value);
-  }
-
-  if (captchaDiv && captchaDiv.style.display !== "none") {
-    captchaDiv.style.display = "none";
-  }
 }

@@ -14,7 +14,7 @@ const LOGIN_CAPTCHA_HIDDEN_ID = "HiddenCaptcha"; // hidden field the server comp
 const LOGIN_INPUT_ID = "txtCaptcha"; // captcha input (hidden from the user)
 const LOGIN_CAPTCHA_TEXT_DIV = "dvCaptchaText"; // container showing the captcha
 const LOGIN_CAPTCHA_VALID_DIV = "dvCaptchaValid"; // container for captcha validation
-const LOGIN_BTN_ID = "Login";
+const LOGIN_BTN_ID = "Login"; // the login submit button
 const LOGIN_REMEMBER_ID = "chkRemember"; // "Remember me" checkbox (removed)
 const REFRESH_BTN_ID = "btnRefresh"; // "refresh captcha" button
 
@@ -31,15 +31,16 @@ const CALENDAR_TABLE_ID = "ctl00_MainContent_calAcad";
 
 // Student home page tables
 const BASIC_DETAILS_TABLE_ID = "ctl00_MainContent_tblBasicDetails";
-const COURSE_GRID_WRAPPER_ID = "ctl00_MainContent_divGrid";
+const COURSE_GRID_WRAPPER_ID = "ctl00_MainContent_divGrid"; // box around the course table
 
 // Grade card page: the portal shows the PDF inside this iframe
 const GRADE_CARD_FRAME_ID = "IFReport";
-const GRADE_CARD_PDF_ID = "iitm-gradecard-pdf";
+const GRADE_CARD_PDF_ID = "iitm-gradecard-pdf"; // the PDF viewer we put in the page
 
 // Source code, linked from the footer
 const REPO_URL = "https://github.com/achintya-labs/workflow-enhancements";
 
+// Favicon and tab title used on every portal page
 const FAVICON_URL = "https://www.iitm.ac.in/themes/custom/iitm/favicon.ico";
 const PAGE_TITLE = "Workflow - IITM";
 
@@ -54,10 +55,12 @@ const LOGIN_PATHS = new Set([
   "/student/",
   "/student/authenticate.aspx"
 ]);
+// Page paths, lowercase, compared with location.pathname
 const GRADE_INFO_PATH = "/student/gradeinfo.aspx";
 const REG_COURSES_PATH = "/student/registrationcoursesnew.aspx";
 const BASIC_INFO_PATH = "/student/studentbasicinfo.aspx";
 const GRADE_CARD_PATH = "/student/studentgradecarddetails.aspx";
+// Full address of the home page, used by the "Current Registration" menu entry
 const BASIC_INFO_URL = "https://workflow.iitm.ac.in/student/StudentBasicInfo.aspx";
 
 // Login form submission (see loginSubmit.js)
