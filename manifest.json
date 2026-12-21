@@ -29,7 +29,10 @@
         "src/appearance.js",
         "src/clipboard.js",
         "src/login.js",
+        "src/loginSubmit.js",
         "src/exports.js",
+        "src/gradeCard.js",
+        "src/menu.js",
         "src/mobile.js",
         "src/footer.js",
         "src/main.js"

@@ -110,8 +110,9 @@ function applyMobileStyles() {
       padding-right: 8px !important;
     }
 
-    /* Basic details table has 13 columns: scroll it sideways */
-    table.one {
+    /* Other tables of this style: scroll sideways (the basic details table is
+       laid out as two columns instead, see appearance.js) */
+    table.one:not(#ctl00_MainContent_tblBasicDetails) {
       display: block;
       overflow-x: auto;
       white-space: nowrap;
@@ -409,7 +410,8 @@ function hideBrowserNotice() {
  * width, so it runs on every device, not just detected phones and tablets:
  *  - replaces the theme's cyan page background (used between 481px and 970px
  *    wide, including on the login page) with the normal dark one,
- *  - keeps the login icons on the same row as their inputs,
+ *  - keeps the login icons on the same row as their inputs, with
+ *    touch-sized inputs and Login button,
  *  - widens the login box on tablets.
  * The background is set on the root element only: a body background would
  * cover the header, which sits behind the body.
@@ -438,19 +440,28 @@ function applyWidthBasedFixes() {
       #loginbox .main_input_box .add-on {
         flex: 0 0 auto;
         box-sizing: border-box;
-        width: 44px;
-        height: 30px;
+        width: 40px;
+        height: 38px;
         padding: 0;
-        line-height: 30px;
+        line-height: 38px;
         text-align: center;
       }
       #loginbox .main_input_box input.login_textbox {
         flex: 1 1 auto;
         box-sizing: border-box;
         width: auto !important;
-        height: 30px;
+        height: 38px;
+        padding: 0 10px;
+        font-size: 15px !important;
         min-width: 0;
         margin-bottom: 0;
+      }
+      /* Bigger Login and Cancel buttons, easier to tap */
+      #loginbox #Login,
+      #loginbox button.btn {
+        height: 38px;
+        padding: 0 22px;
+        font-size: 15px;
       }
     }
 

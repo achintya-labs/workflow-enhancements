@@ -53,6 +53,14 @@ function isRegistrationCoursesPage() {
 }
 
 /**
+ * True on the grade card page.
+ * @returns {boolean}
+ */
+function isGradeCardPage() {
+  return currentPathLower() === GRADE_CARD_PATH;
+}
+
+/**
  * True on the student basic info page.
  * @returns {boolean}
  */

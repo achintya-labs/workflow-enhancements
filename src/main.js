@@ -11,6 +11,14 @@
 
 // Registered immediately so Enter works as soon as the form appears
 setupEnterKeyHandler();
+// Sends the login form with fetch() so slow or failed logins can be handled
+// (registered once here, not in runAll, so listeners don't pile up)
+setupLoginSubmitHandler();
+// Makes the header logo clickable (registered once, like the handlers above)
+setupLogoClick();
+// Keeps the content panel reaching the footer when the window is resized
+window.addEventListener("resize", extendContentToBottom);
+window.addEventListener("resize", sizeGradeCardPdf);
 
 /**
  * Applies every modification. Each one checks the current page and does
@@ -19,13 +27,26 @@ setupEnterKeyHandler();
 function runAll() {
   applyTitleAndFavicon();
   applyBaseDomainPopupOverride();
+  applyLogoLink();
+  removeHomeButton();
+  removeAcademicCalendar();
+  placeBasicDetailsBesideCourses();
+  applyHomePageLayout();
+  extendContentToBottom();
   enableSelectionAndClipboard();
   applyLoginModifications();
   applyRegistrationCaptchaModifications();
   injectGradeInfoButtons();
   injectStudentBasicInfoButton();
+  // Grade card: PDF straight in the page instead of an iframe (see gradeCard.js)
+  renderGradeCardPdf();
+  addCurrentRegistrationItem();
+  highlightCurrentMenuItem();
   // Phone and tablet layout fixes (see mobile.js)
   applyMobileFixes();
+  // Where the fixed desktop menu starts: measured before the footer's styles
+  // (which fix the menu in place) are added (see footer.js)
+  measureSidebarTop();
   // Footer linking to the source code (see footer.js)
   applyFooter();
 }
