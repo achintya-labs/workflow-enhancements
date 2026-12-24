@@ -26,6 +26,8 @@ function ttDarkSlotRules() {
 /** Stylesheet text for dark mode. */
 const DARK_CSS = `
   /* The extension's own buttons (Image, Print, Download ...): much darker */
+  /* Built-in controls (file pickers, scrollbars, select lists) draw themselves dark */
+  html.iitm-dark { color-scheme: dark; }
   html.iitm-dark { --iitm-btn: #000000; --iitm-btn-hover: #1c1c1f; --iitm-btn-border: #000000; }
 
   /* Only the content area changes: it is made darker than the menu bar and
@@ -38,7 +40,14 @@ const DARK_CSS = `
   html.iitm-dark h4, html.iitm-dark h5.pagehead { color: #e6e9ec !important; text-shadow: none !important; }
   html.iitm-dark #content a { color: #7cc4ea; }
   html.iitm-dark #content a:hover { color: #9bd8f5; }
+  html.iitm-dark h5.pagehead, html.iitm-dark #content-header h1,
+  html.iitm-dark #content .container-fluid > h5:has(+ hr) { border-bottom-color: #333336 !important; color: #e6e9ec !important; }
   html.iitm-dark hr { border-color: #333336 !important; }
+  /* "Loading grade card…" text (gradeCard.js) */
+  html.iitm-dark #iitm-gradecard-loading { color: #d6dbe0 !important; }
+  /* Some pages (e.g. Payment History) paint .container-fluid light grey in a
+     <style> block of their own: let the dark content area show through */
+  html.iitm-dark #content .container-fluid { background: transparent !important; }
 
   /* Boxes (widgets): the title bar, the body and their borders */
   html.iitm-dark .widget-box { background: #171718 !important; border-color: #333336 !important; }
@@ -103,6 +112,42 @@ const DARK_CSS = `
   /* Select boxes, checkboxes and the other form widgets the portal styles itself */
   html.iitm-dark div.selector, html.iitm-dark div.selector span,
   html.iitm-dark div.uploader, html.iitm-dark div.uploader span.filename { background-color: #080809 !important; color: #e6e9ec !important; border-color: #4a545e !important; }
+  /* File upload ("Choose File"): the portal draws it from a light image
+     sprite and a white button, so both are replaced by flat dark parts of the
+     same size (190px wide, 28px high) */
+  html.iitm-dark div.uploader {
+    background-image: none !important;
+    background-color: #080809 !important;
+    /* an outline, not a border: the portal's parts add up to exactly the
+       190px width, and a border would push the button out of the box */
+    border: 0 !important;
+    outline: 1px solid #4a545e;
+    outline-offset: -1px;
+    border-radius: 4px;
+  }
+  html.iitm-dark div.uploader span.filename {
+    height: 26px !important; line-height: 26px !important; margin: 0 0 0 2px !important;
+    color: #8b949c !important; border-right-color: #4a545e !important;
+  }
+  html.iitm-dark div.uploader span.action,
+  html.iitm-dark div.uploader span.action * {
+    color: #e6e9ec !important;
+    -webkit-text-fill-color: #e6e9ec !important;
+  }
+  /* The real file input is invisible and sits on top to catch the click; make
+     sure it stays invisible and its own (black) text can never show through */
+  html.iitm-dark div.uploader input[type="file"] { opacity: 0 !important; color-scheme: dark; }
+  html.iitm-dark div.uploader span.action {
+    background-image: none !important;
+    background-color: #262628 !important;
+    color: #e6e9ec !important;
+    text-shadow: none !important;
+    box-sizing: border-box;
+    height: 26px !important; line-height: 26px !important; padding: 0 !important;
+  }
+  html.iitm-dark div.uploader:hover span.action, html.iitm-dark div.uploader.hover span.action,
+  html.iitm-dark div.uploader:active span.action { background-color: #333336 !important; }
+  html.iitm-dark div.uploader.disabled { opacity: 0.5; }
   html.iitm-dark select option, html.iitm-dark select optgroup { background-color: #080809; color: #e6e9ec; }
   html.iitm-dark .select2-container .select2-choice, html.iitm-dark .select2-drop,
   html.iitm-dark .select2-results, html.iitm-dark .select2-search input,

@@ -99,6 +99,18 @@ function highlightCurrentMenuItem() {
     }
   }
 
+  // Script-link entries (see MENU_PAGE_ALIASES) are found by name
+  const alias = !current && currentPageAlias();
+  if (alias) {
+    for (const li of list.children) {
+      if (li.classList.contains(MENU_HEADING_CLASS) || li.style.display === "none") continue;
+      if (alias.pattern.test((li.textContent || "").replace(/\s+/g, " "))) {
+        current = li;
+        break;
+      }
+    }
+  }
+
   // The portal's own highlight is dropped everywhere
   for (const li of list.querySelectorAll("li.active")) li.classList.remove("active");
   for (const li of list.querySelectorAll("li.iitm-current")) {
@@ -106,5 +118,32 @@ function highlightCurrentMenuItem() {
   }
   if (current && !current.classList.contains("iitm-current")) {
     current.classList.add("iitm-current");
+  }
+}
+
+/**
+ * Menu clean-up, safe to call repeatedly:
+ *  - "Club Payment" is removed completely,
+ *  - every greyed-out entry (class "disabled", e.g. Student Leave
+ *    Application) is removed, and comes back only if the portal enables it,
+ *  - "Update Program/Stream" and "Transfer Credit" get real icons: the portal
+ *    gives them a Font Awesome class that does not draw in this theme.
+ */
+function tidyMenuItems() {
+  const remove = (id) => {
+    const el = document.getElementById(id);
+    if (el) el.remove();
+  };
+  remove("ctl00_UIDuesPayment");
+  // Every entry the portal greys out (class "disabled") is dropped
+  for (const el of document.querySelectorAll("#sidebar > ul > li.disabled")) el.remove();
+
+  const icons = {
+    ctl00_UlUpdtProgramStream: "icon icon-refresh",
+    ctl00_UlTransferCredit: "icon icon-random"
+  };
+  for (const [id, cls] of Object.entries(icons)) {
+    const icon = document.querySelector("#" + id + " > a > i");
+    if (icon && icon.className !== cls) icon.className = cls;
   }
 }

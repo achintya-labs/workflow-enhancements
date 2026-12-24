@@ -104,10 +104,15 @@ jobs:
             --artifacts-dir=release-files \
             --ignore-files $IGNORE_FILES
 
-      # Give the GitHub copy a fourth version number: 1.13.0 -> 1.13.0.1
+      # Give the GitHub copy a fourth version number: 1.13.0 -> 1.13.0.1.
+      # It also gets an update_url, so Firefox checks the latest GitHub Release
+      # for newer versions (see "Write the update manifest" below). The store
+      # copy must not have one: Mozilla Add-ons rejects listed add-ons that do.
       - name: Set GitHub build version
         run: |
-          jq '.version = .version + ".1"' manifest.json > manifest.tmp
+          jq --arg url "https://github.com/$GITHUB_REPOSITORY/releases/latest/download/updates.json" \
+            '.version = .version + ".1" | .browser_specific_settings.gecko.update_url = $url' \
+            manifest.json > manifest.tmp
           mv manifest.tmp manifest.json
           echo "Signing version $(jq -r .version manifest.json)"
 
@@ -127,11 +132,26 @@ jobs:
             --approval-timeout=900000 \
             --ignore-files $IGNORE_FILES
 
+      # The file Firefox reads to learn the newest version and where to get it.
+      # update_hash lets Firefox check the download is the file signed here.
+      - name: Write the update manifest
+        run: |
+          version=$(jq -r .version manifest.json)
+          id=$(jq -r .browser_specific_settings.gecko.id manifest.json)
+          mv web-ext-artifacts/*.xpi "web-ext-artifacts/workflow-enhancements-$version.xpi"
+          xpi="web-ext-artifacts/workflow-enhancements-$version.xpi"
+          hash=$(sha256sum "$xpi" | cut -d' ' -f1)
+          link="https://github.com/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME/workflow-enhancements-$version.xpi"
+          jq -n --arg id "$id" --arg v "$version" --arg link "$link" --arg hash "sha256:$hash" \
+            '{addons: {($id): {updates: [{version: $v, update_link: $link, update_hash: $hash}]}}}' \
+            > updates.json
+          cat updates.json
+
       - name: Create GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$GITHUB_REF_NAME" \
-            web-ext-artifacts/*.xpi release-files/*.zip \
+            web-ext-artifacts/*.xpi release-files/*.zip updates.json \
             --repo "$GITHUB_REPOSITORY" \
             --title "$GITHUB_REF_NAME" --generate-notes

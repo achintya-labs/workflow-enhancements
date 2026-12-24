@@ -11,6 +11,8 @@
 
 // Dark or light theme, applied before the page is drawn (see theme/theme.js)
 applyTheme();
+// The bundled font (see layout/font.js), also in frames
+applyFont();
 // The extension also loads in frames of a page (e.g. the Ticket page keeps its
 // list in one): those get only the theme, and the rest runs in the page itself
 if (window === window.top) {
@@ -19,6 +21,11 @@ if (window === window.top) {
 
 /** Starts every modification of the portal page (not used in frames). */
 function startExtension() {
+  // Logged-out pages that come up blank go to the login page (sessionRedirect.js)
+  setupBlankPageRedirect();
+  // Session counter and frame sizing (see layout/sessionTimer.js, frameHeight.js)
+  setupSessionTimer();
+  setupFrameResize();
   // Registered immediately so Enter works as soon as the form appears
   setupEnterKeyHandler();
   // Sends the login form with fetch() so slow or failed logins can be handled
@@ -29,6 +36,8 @@ function startExtension() {
   // Keeps the content panel reaching the footer when the window is resized
   window.addEventListener("resize", extendContentToBottom);
   window.addEventListener("resize", sizeGradeCardPdf);
+  // Narrowing the window (split screen) turns the mobile layout on
+  window.addEventListener("resize", applyMobileFixes);
 
   /**
    * Applies every modification. Each one checks the current page and does
@@ -54,8 +63,21 @@ function startExtension() {
     injectStudentBasicInfoButton();
     // Grade card: PDF straight in the page instead of an iframe (see gradeCard.js)
     renderGradeCardPdf();
+    tidyMenuItems();
     addCurrentRegistrationItem();
+    // Groups, filter box and tooltips for the menu (see layout/menuGroups.js)
+    organizeMenu();
+    labelMenuLinks();
+    addMenuFilter();
     highlightCurrentMenuItem();
+    // Title for pages that have none (see layout/pageTitle.js)
+    addMissingPageTitle();
+    // The tab title needs the menu entry found just above
+    applyTitleAndFavicon();
+    addLandmarks();
+    formatAmounts();
+    sizeContentFrames();
+    addSessionTimer();
     // Phone and tablet layout fixes (see mobile.js)
     applyMobileFixes();
     // Where the fixed desktop menu starts: measured before the footer's styles
@@ -74,13 +96,20 @@ function startExtension() {
 
   // Re-apply on every page change, since the portal re-renders parts of the
   // page (e.g. after ASP.NET partial postbacks) and would undo the changes.
+  // Many changes often arrive together (and our own edits cause more), so
+  // they are collapsed into a single run per animation frame
+  let runQueued = false;
   const observer = new MutationObserver(() => {
-    runAll();
+    if (runQueued) return;
+    runQueued = true;
+    requestAnimationFrame(() => {
+      runQueued = false;
+      runAll();
+    });
   });
 
   observer.observe(document.documentElement, {
     childList: true,
-    subtree: true,
-    characterData: true
+    subtree: true
   });
 }

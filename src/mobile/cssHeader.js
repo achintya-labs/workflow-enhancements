@@ -20,8 +20,8 @@ const MOBILE_CSS_HEADER = `
       /* Smaller logo in the centre, with extra space above and below */
       #header a img {
         top: 0 !important;
-        width: 38% !important;
-        max-width: 150px;
+        width: 32% !important;
+        max-width: 130px;
       }
       /* User bar: a full-width strip under the logo, with no offset */
       html body #user-nav {

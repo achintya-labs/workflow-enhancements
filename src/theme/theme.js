@@ -47,7 +47,8 @@ function applyTheme() {
   }
   // Pages inside a frame get extra rules (see darkCss.js)
   if (window !== window.top) root.classList.add("iitm-frame");
-  const dark = isDarkTheme();
+  // The login page keeps its own look: there is no switch there to undo it
+  const dark = isDarkTheme() && !isLoginPage();
   if (root.classList.contains(THEME_CLASS) !== dark) {
     root.classList.toggle(THEME_CLASS, dark);
   }
@@ -79,7 +80,7 @@ function toggleTheme() {
 
 /**
  * Adds the switch to the top bar, at the far right, after Sign Out.
- * Pages without a top bar (the login page, which is already dark) get no
+ * Pages without a top bar (the login page, which is never themed) get no
  * switch. Safe to call repeatedly.
  */
 function addThemeToggle() {
@@ -104,6 +105,12 @@ function addThemeToggle() {
 
 // The page may be split into frames (e.g. the Ticket page); a change made in
 // one frame reaches the others through this event
+// Follow the system's light/dark setting live (only matters while the user
+// has not chosen a theme with the switch: isDarkTheme() ignores it otherwise)
+if (window.matchMedia) {
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme);
+}
+
 window.addEventListener("storage", (e) => {
   if (e.key === THEME_STORAGE_KEY) applyTheme();
 });

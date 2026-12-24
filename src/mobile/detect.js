@@ -7,12 +7,14 @@
  */
 
 /**
- * True on phones and small touch devices. Uses the physical screen width
+ * True on phones, small touch devices and narrow windows (970px or less). Uses the physical screen width
  * because on a phone the page's layout width is usually forced to ~980px.
  * @returns {boolean}
  */
 function isMobileDevice() {
   return (
+    // A narrow window (split screen, resized desktop browser) counts too
+    window.innerWidth <= 970 ||
     window.screen.width <= 900 ||
     (window.matchMedia && window.matchMedia("(pointer: coarse)").matches)
   );

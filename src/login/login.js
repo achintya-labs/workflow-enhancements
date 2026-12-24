@@ -30,7 +30,7 @@ function applyLoginModifications() {
   // The message text (including its typo) is the portal's own wording
   if (!redirectTriggered && errorText.includes(SESSION_ERROR_TEXT)) {
     redirectTriggered = true;
-    window.location.replace(BASIC_INFO_URL);
+    window.location.replace(afterLoginUrl(BASIC_INFO_URL));
     return;
   }
 

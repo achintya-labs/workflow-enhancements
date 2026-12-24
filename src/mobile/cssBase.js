@@ -65,6 +65,8 @@ const MOBILE_CSS_BASE = `
        Set on the root element only: a body background would cover the header,
        which sits behind the body. */
     @media (max-width: 970px) {
+      /* Menu entries in normal weight (the theme makes them bold) */
+      #sidebar > ul > li > a > span { font-weight: normal !important; }
       html { background: #2e363f !important; }
       body { background: transparent !important; }
     }

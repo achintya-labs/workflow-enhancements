@@ -13,6 +13,11 @@ const FOOTER_CSS = `
          padding must count inside that or every page gets 40px taller than
          the window and scrolls */
       body { box-sizing: border-box !important; padding-bottom: 40px !important; }
+      /* ... and the theme's fixed "height: 100%" must become a minimum: with a
+         fixed height, content longer than the window spills out of the body
+         and the bottom padding is not part of the page, so the last 40px of
+         every long page stayed under the fixed footer */
+      html body { height: auto !important; min-height: 100% !important; }
 
       /* Menu text is white (the theme uses grey). Disabled items stay faded so
          they still look unavailable. */
@@ -20,6 +25,40 @@ const FOOTER_CSS = `
       #sidebar > ul > li > a,
       #sidebar > ul li ul li a { color: #ffffff !important; }
       #sidebar li.disabled > a { opacity: 0.45; }
+
+      /* Page titles: one look everywhere (the portal mixes a light Tahoma
+         h5.pagehead, a large normal-weight h1 and a separate <hr>): bold sans
+         with a line underneath. The <hr> that follows a title is hidden since
+         the title draws its own line. */
+      h5.pagehead, #content-header h1,
+      #content .container-fluid > h5:has(+ hr) {
+        font-family: ${FONT_STACK} !important;
+        font-size: 22px !important;
+        font-weight: 700 !important;
+        font-style: normal !important;
+        line-height: 1.3 !important;
+        color: #2e363f;
+        text-shadow: none !important;
+        margin: 14px 0 16px !important;
+        padding: 0 0 8px !important;
+        border-bottom: 1px solid #c8cdd2;
+      }
+      h5.pagehead + hr,
+      #content .container-fluid > h5:has(+ hr) + hr { display: none !important; }
+
+      /* Money columns (Payment History): numbers aligned to the right */
+      .iitm-amount { text-align: right !important; padding-right: 24px !important; }
+
+      /* Printing: only the page itself, without the menu, bars and buttons */
+      @media print {
+        #sidebar, #header, #user-nav, #iitm-extension-footer, #iitm-menu-toggle,
+        #content .btn, #content input[type="submit"], #content input[type="button"] { display: none !important; }
+        body { padding: 0 !important; margin: 0 !important; background: #ffffff !important; }
+        #content { margin: 0 !important; min-height: 0 !important; }
+      }
+
+      /* The course grid scrolls inside its own box: keep its header row in view */
+      #ctl00_MainContent_divGrid thead th { position: sticky; top: 0; z-index: 1; }
 
       /* The theme gives a plain .span12 a fixed 940px width, wider than the
          content area on windows about 970px to 1200px wide: that made the
@@ -67,6 +106,12 @@ const FOOTER_CSS = `
           width: 220px !important;
           height: var(--iitm-sidebar-top, 77px) !important;
           z-index: 1001 !important;
+        }
+        /* Logo a little smaller (206px wide by default), centred in the block */
+        #header a img {
+          width: 170px !important;
+          margin-left: 25px;
+          top: 18px !important;
         }
         #user-nav {
           position: fixed !important;

@@ -6,13 +6,16 @@
  */
 
 /**
- * Forces the page title to PAGE_TITLE and the favicon to the IITM icon.
+ * Sets the tab title (PAGE_TITLE, with the page's menu name in front) and the favicon to the IITM icon.
  * Rewrites any existing icon links, or adds one if the page has none.
  * Safe to call repeatedly.
  */
 function applyTitleAndFavicon() {
-  if (document.title !== PAGE_TITLE) {
-    document.title = PAGE_TITLE;
+  // "Payment History | Workflow - IITM" once the menu entry for the page is known
+  const label = currentMenuLabel();
+  const wanted = label ? label + " | " + PAGE_TITLE : PAGE_TITLE;
+  if (document.title !== wanted) {
+    document.title = wanted;
   }
 
   // <head> may not exist yet because the script runs at document_start
@@ -20,8 +23,8 @@ function applyTitleAndFavicon() {
 
   // Also update the <title> element directly in case the page rewrites it
   const titleEl = document.head.querySelector("title");
-  if (titleEl && titleEl.textContent.trim() !== PAGE_TITLE) {
-    titleEl.textContent = PAGE_TITLE;
+  if (titleEl && titleEl.textContent.trim() !== wanted) {
+    titleEl.textContent = wanted;
   }
 
   // Point every existing icon link at the IITM favicon

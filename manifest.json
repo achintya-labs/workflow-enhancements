@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Workflow Enhancements",
-  "version": "1.14.0",
+  "version": "1.15.0",
   "description": "Autofills captchas, redirects on active session error, maps Enter to Login, enables text selection/copy/paste, opens student portal in the same tab, exports GradeInfo and StudentBasicInfo JSON, and sets title and IITM favicon.",
   "icons": {
     "48": "icon.svg",
@@ -18,6 +18,12 @@
     },
     "gecko_android": {}
   },
+  "web_accessible_resources": [
+    {
+      "resources": ["fonts/Inter-latin-variable.woff2"],
+      "matches": ["https://workflow.iitm.ac.in/*"]
+    }
+  ],
   "content_scripts": [
     {
       "matches": [
@@ -26,6 +32,8 @@
       "js": [
         "src/core/config.js",
         "src/core/pages.js",
+        "src/layout/font.js",
+        "src/core/sessionRedirect.js",
         "src/core/dom.js",
         "src/core/buttons.js",
         "src/page/title.js",
@@ -52,6 +60,12 @@
         "src/login/response.js",
         "src/login/progress.js",
         "src/layout/menu.js",
+        "src/layout/pageTitle.js",
+        "src/layout/menuGroups.js",
+        "src/layout/landmarks.js",
+        "src/layout/sessionTimer.js",
+        "src/layout/frameHeight.js",
+        "src/page/amounts.js",
         "src/layout/footerCss.js",
         "src/layout/footer.js",
         "src/mobile/detect.js",

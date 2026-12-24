@@ -135,7 +135,7 @@ async function submitLoginWithFetch(form, submitter) {
     // Logged in: the server redirected away from the login page
     if (!LOGIN_PATHS.has(new URL(response.url).pathname.toLowerCase())) {
       leaving = true;
-      window.location.assign(response.url);
+      window.location.assign(afterLoginUrl(response.url));
       return;
     }
 

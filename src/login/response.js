@@ -21,7 +21,7 @@ function handleLoginPageResponse(html, form) {
 
   // No login form in the reply: not the login page any more
   if (!doc.getElementById("txtUserName")) {
-    window.location.assign(BASIC_INFO_URL);
+    window.location.assign(afterLoginUrl(BASIC_INFO_URL));
     return true;
   }
 
@@ -33,7 +33,7 @@ function handleLoginPageResponse(html, form) {
 
   if (errorText.includes(SESSION_ERROR_TEXT)) {
     redirectTriggered = true;
-    window.location.assign(BASIC_INFO_URL);
+    window.location.assign(afterLoginUrl(BASIC_INFO_URL));
     return true;
   }
 
@@ -60,7 +60,7 @@ function handleLoginPageResponse(html, form) {
 async function recoverFromFailedLogin(reason) {
   setLoginMessage(reason + " Checking whether you are already logged in…");
   if (await isAlreadyLoggedIn()) {
-    window.location.assign(BASIC_INFO_URL);
+    window.location.assign(afterLoginUrl(BASIC_INFO_URL));
     return true;
   }
   setLoginMessage(reason + " You are not logged in yet. Please try again.", true);

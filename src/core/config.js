@@ -63,6 +63,11 @@ const GRADE_CARD_PATH = "/student/studentgradecarddetails.aspx";
 // Full address of the home page, used by the "Current Registration" menu entry
 const BASIC_INFO_URL = "https://workflow.iitm.ac.in/student/StudentBasicInfo.aspx";
 
+// How long the portal keeps a session without activity, for the counter in
+// the top bar (layout/sessionTimer.js). The portal does not say: 20 minutes is
+// the ASP.NET default. Change it here if the real value is different.
+const SESSION_TIMEOUT_MINUTES = 20;
+
 // Login form submission (see loginSubmit.js)
 const LOGIN_FORM_ID = "form1"; // the ASP.NET form that contains the login fields
 const LOGIN_ERROR_ID = "divError"; // the portal's own error/message area

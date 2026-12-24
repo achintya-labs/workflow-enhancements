@@ -32,7 +32,9 @@ const MOBILE_CSS_TABLET = `
         background: #2b333b;
         box-shadow: 2px 0 6px rgba(0, 0, 0, 0.35);
       }
-      #sidebar.iitm-menu-open { width: 250px !important; }
+      #sidebar.iitm-menu-open { width: 250px !important; min-width: 250px !important; max-width: none !important; }
+      #sidebar, #sidebar > ul, #sidebar > ul > li { box-sizing: border-box; }
+      #sidebar > ul > li { width: 100% !important; overflow: hidden; }
 
       /* Toggle button: just the ☰ icon when collapsed, "☰ Menu" when open */
       #iitm-menu-toggle {
@@ -77,6 +79,8 @@ const MOBILE_CSS_TABLET = `
         margin: 0;
       }
       /* Collapsed: hide the labels and any submenus */
+      /* Labels are all spans (bare text is wrapped by wrapBareMenuLabels) */
+      #sidebar > ul > li > a { overflow: hidden; text-overflow: clip; }
       #sidebar > ul > li > a > span { display: none !important; }
       #sidebar > ul ul { display: none !important; }
 
@@ -88,5 +92,6 @@ const MOBILE_CSS_TABLET = `
       }
       #sidebar.iitm-menu-open > ul > li > a > i { margin-right: 12px; }
       #sidebar.iitm-menu-open > ul > li > a > span { display: inline !important; }
+      #sidebar.iitm-menu-open > ul > li > a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     }
 `;
