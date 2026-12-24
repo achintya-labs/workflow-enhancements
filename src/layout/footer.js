@@ -18,6 +18,8 @@
  * safe to call repeatedly.
  */
 function applyFooter() {
+  // Error pages are plain server pages: no footer, no portal layout rules
+  if (document.documentElement.classList.contains("iitm-error")) return;
   if (!document.body || document.getElementById("iitm-extension-footer")) return;
 
   // Page-level CSS the footer needs (added once)

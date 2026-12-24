@@ -6,6 +6,8 @@
  * assumption (SESSION_TIMEOUT_MINUTES in config.js, 20 minutes is the
  * ASP.NET default). The clock restarts whenever the page is loaded or the
  * page talks to the server in the background (an update panel or a fetch).
+ * The deadline is shared between tabs through local storage, and the latest
+ * deadline wins: activity in one tab keeps the session alive for all of them.
  *
  * Part of the Workflow Enhancements content script. Files are loaded in the
  * order listed in manifest.json and share one scope.
@@ -13,13 +15,43 @@
 
 const SESSION_TIMER_ID = "iitm-session-timer";
 
-/** When the session runs out (ms since 1970). Moves forward on server contact. */
-let sessionDeadline = Date.now() + SESSION_TIMEOUT_MINUTES * 60 * 1000;
+/** Local storage key holding the latest deadline seen by any tab. */
+const SESSION_DEADLINE_KEY = "iitm-session-deadline";
 
-/** Restarts the countdown. */
-function resetSessionTimer() {
-  sessionDeadline = Date.now() + SESSION_TIMEOUT_MINUTES * 60 * 1000;
+/** When the session runs out (ms since 1970). Only ever moves forward. */
+let sessionDeadline = 0;
+
+/**
+ * Moves the deadline forward to `value` if that is later than the one held,
+ * and shares it with the other tabs. A later deadline always wins.
+ * @param {number} value
+ */
+function adoptSessionDeadline(value) {
+  if (value > sessionDeadline) sessionDeadline = value;
+  try {
+    const stored = Number(localStorage.getItem(SESSION_DEADLINE_KEY)) || 0;
+    if (sessionDeadline > stored) localStorage.setItem(SESSION_DEADLINE_KEY, String(sessionDeadline));
+  } catch (e) {
+    /* storage not available: this tab keeps its own countdown */
+  }
 }
+
+/** Restarts the countdown (the server was just contacted). */
+function resetSessionTimer() {
+  adoptSessionDeadline(Date.now() + SESSION_TIMEOUT_MINUTES * 60 * 1000);
+}
+
+/** Takes over a later deadline that another tab has stored. */
+function readSharedSessionDeadline() {
+  try {
+    adoptSessionDeadline(Number(localStorage.getItem(SESSION_DEADLINE_KEY)) || 0);
+  } catch (e) {
+    /* storage not available */
+  }
+}
+
+// This page load itself was a request to the server
+resetSessionTimer();
 
 /**
  * Starts the clock that updates the counter every second, and watches for
@@ -28,6 +60,20 @@ function resetSessionTimer() {
  */
 function setupSessionTimer() {
   setInterval(updateSessionTimer, 1000);
+  // Another tab's activity arrives as a storage event; a tab that was in the
+  // background may have missed some, so look again when it is shown
+  window.addEventListener("storage", (e) => {
+    if (e.key === SESSION_DEADLINE_KEY) {
+      adoptSessionDeadline(Number(e.newValue) || 0);
+      updateSessionTimer();
+    }
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) {
+      readSharedSessionDeadline();
+      updateSessionTimer();
+    }
+  });
   if (typeof PerformanceObserver === "undefined") return;
   try {
     new PerformanceObserver((list) => {
@@ -75,6 +121,7 @@ function addSessionTimer() {
 
 /** Writes the time left into the counter and colours it as it runs low. */
 function updateSessionTimer() {
+  readSharedSessionDeadline();
   const timer = document.getElementById(SESSION_TIMER_ID);
   if (!timer) return;
   const left = Math.max(0, Math.round((sessionDeadline - Date.now()) / 1000));

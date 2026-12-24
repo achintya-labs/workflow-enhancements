@@ -67,7 +67,7 @@ const MOBILE_CSS_BASE = `
     @media (max-width: 970px) {
       /* Menu entries in normal weight (the theme makes them bold) */
       #sidebar > ul > li > a > span { font-weight: normal !important; }
-      html { background: #2e363f !important; }
-      body { background: transparent !important; }
+      html:not(.iitm-error) { background: #2e363f !important; }
+      html:not(.iitm-error) body { background: transparent !important; }
     }
   `;

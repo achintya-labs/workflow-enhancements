@@ -66,6 +66,7 @@
         "src/layout/sessionTimer.js",
         "src/layout/frameHeight.js",
         "src/page/amounts.js",
+        "src/page/nptelFrame.js",
         "src/layout/footerCss.js",
         "src/layout/footer.js",
         "src/mobile/detect.js",

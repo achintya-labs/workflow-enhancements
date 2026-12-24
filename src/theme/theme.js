@@ -47,6 +47,7 @@ function applyTheme() {
   }
   // Pages inside a frame get extra rules (see darkCss.js)
   if (window !== window.top) root.classList.add("iitm-frame");
+  markErrorPage();
   // The login page keeps its own look: there is no switch there to undo it
   const dark = isDarkTheme() && !isLoginPage();
   if (root.classList.contains(THEME_CLASS) !== dark) {
@@ -114,3 +115,23 @@ if (window.matchMedia) {
 window.addEventListener("storage", (e) => {
   if (e.key === THEME_STORAGE_KEY) applyTheme();
 });
+
+/**
+ * Error pages (404, a server error screen) are plain server pages with their
+ * own light layout and none of the portal's markup, so the portal's dark rules
+ * do not reach them. They get the "frame" rules, which darken plain pages, and
+ * a class of their own (see darkCss.js); the footer and the desktop layout
+ * are left off them (see footer.js). The status is known as soon as the
+ * script starts; the page's wording is checked once it has loaded.
+ */
+function markErrorPage() {
+  const root = document.documentElement;
+  if (!root || window !== window.top || root.classList.contains("iitm-error")) return;
+  const nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+  let error = !!nav && nav.responseStatus >= 400;
+  if (!error && document.body && !document.getElementById("sidebar") && !document.getElementById("user-nav") &&
+      !isLoginPage() && document.body.innerText.length < 8000) {
+    error = isErrorPage();
+  }
+  if (error) root.classList.add("iitm-error", "iitm-frame");
+}

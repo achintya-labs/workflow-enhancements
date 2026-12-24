@@ -13,6 +13,8 @@
 applyTheme();
 // The bundled font (see layout/font.js), also in frames
 applyFont();
+// Runs inside the Transfer Credit frame (see page/nptelFrame.js)
+applyNptelFrameFix();
 // The extension also loads in frames of a page (e.g. the Ticket page keeps its
 // list in one): those get only the theme, and the rest runs in the page itself
 if (window === window.top) {

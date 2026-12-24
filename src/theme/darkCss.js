@@ -223,6 +223,18 @@ const DARK_CSS = `
   html.iitm-dark.iitm-frame a { color: #7cc4ea; }
   html.iitm-dark.iitm-frame [style*="background" i]:not(input):not(select):not(textarea) { background-color: #171718 !important; }
 
+  /* Error pages (404, server error screens): plain pages with light boxes,
+     coloured text and a silver rule. The frame rules above darken the boxes;
+     this makes every piece of text and line readable on them */
+  html.iitm-dark.iitm-error body * { color: #d6dbe0 !important; border-color: #333336 !important; text-shadow: none !important; }
+  html.iitm-dark.iitm-error body h1, html.iitm-dark.iitm-error body h2,
+  html.iitm-dark.iitm-error body h3, html.iitm-dark.iitm-error body b { color: #e6e9ec !important; }
+  html.iitm-dark.iitm-error body a, html.iitm-dark.iitm-error body a * { color: #7cc4ea !important; }
+  html.iitm-dark.iitm-error pre, html.iitm-dark.iitm-error code, html.iitm-dark.iitm-error textarea,
+  html.iitm-dark.iitm-error body span, html.iitm-dark.iitm-error body font { background-color: transparent !important; }
+  html.iitm-dark.iitm-error pre, html.iitm-dark.iitm-error code { background-color: #171718 !important; }
+  html.iitm-dark.iitm-error hr { background-color: #333336 !important; color: #333336 !important; border-color: #333336 !important; }
+
   /* The theme switch itself: pinned to the right edge of the top bar on a
      desktop (the bar is fixed there); on phones and tablets it floats to the right
      end of the strip */

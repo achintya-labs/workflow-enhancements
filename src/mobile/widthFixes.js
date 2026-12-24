@@ -25,8 +25,8 @@ function applyWidthBasedFixes() {
   style.textContent = `
     /* Dark background instead of the theme's cyan */
     @media (min-width: 481px) and (max-width: 970px) {
-      html { background: #2e363f !important; }
-      body { background: transparent !important; }
+      html:not(.iitm-error) { background: #2e363f !important; }
+      html:not(.iitm-error) body { background: transparent !important; }
     }
 
     /* Login box: keep each icon on the same row as its input. The theme's
