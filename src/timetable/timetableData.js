@@ -7,9 +7,6 @@
  * order listed in manifest.json and share one scope.
  */
 
-/** Local storage key of earlier versions, which saved the timetable; cleared on load. */
-const TT_OLD_STORAGE_KEY = "iitm-timetable-v1";
-
 /** The days shown, top to bottom. */
 const TT_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
 

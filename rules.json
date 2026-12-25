@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": { "url": "https://workflow.iitm.ac.in/student/Authenticate.aspx" }
+    },
+    "condition": {
+      "urlFilter": "|https://workflow.iitm.ac.in/student/|",
+      "resourceTypes": ["main_frame"]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        {
+          "header": "User-Agent",
+          "operation": "set",
+          "value": "Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0"
+        }
+      ]
+    },
+    "condition": {
+      "urlFilter": "|https://workflow.iitm.ac.in/student/Authenticate.aspx",
+      "resourceTypes": ["main_frame"]
+    }
+  }
+]

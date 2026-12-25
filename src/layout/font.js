@@ -9,9 +9,6 @@
  * order listed in manifest.json and share one scope.
  */
 
-/** Font stack: Inter first, then the system's own UI font if it cannot load. */
-const FONT_STACK = '"Inter", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
-
 /**
  * Adds the font and the rules that use it (once). Runs as soon as the script
  * loads, in frames too. Icon fonts are left alone: the rules name text

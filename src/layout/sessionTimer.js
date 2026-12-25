@@ -13,11 +13,6 @@
  * order listed in manifest.json and share one scope.
  */
 
-const SESSION_TIMER_ID = "iitm-session-timer";
-
-/** Local storage key holding the latest deadline seen by any tab. */
-const SESSION_DEADLINE_KEY = "iitm-session-deadline";
-
 /** When the session runs out (ms since 1970). Only ever moves forward. */
 let sessionDeadline = 0;
 

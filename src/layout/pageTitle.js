@@ -7,9 +7,6 @@
  * order listed in manifest.json and share one scope.
  */
 
-/** Id of the title this file adds. */
-const PAGE_TITLE_ID = "iitm-page-title";
-
 /**
  * True if the page itself already shows a title. A title inside a frame does
  * not count: the page gets its own title above the frame regardless.

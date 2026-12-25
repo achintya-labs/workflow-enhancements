@@ -7,12 +7,6 @@
  * order listed in manifest.json and share one scope.
  */
 
-/** Entries kept at the top, outside any group (by the id of their <li>). */
-const MENU_TOP_IDS = [CURRENT_REGISTRATION_ITEM_ID, "ctl00_UlTaskStatus"];
-
-/** Entry shown last, in the "Other" group. */
-const MENU_LAST_ID = "ctl00_UIMobilevaliation";
-
 /** Menu groups: a heading and the ids of the entries under it, in order. */
 const MENU_GROUPS = [
   { name: "Academics", ids: [
@@ -38,11 +32,6 @@ const MENU_GROUPS = [
   { name: "Documents", ids: ["ctl00_UlDocumentUpload", "ctl00_UlDocumentView"] },
   { name: "Help", ids: ["ctl00_UlStudentTicket"] }
 ];
-
-/** Class of the non-clickable group headings, and of entries hidden by the filter. */
-const MENU_HEADING_CLASS = "iitm-menu-heading";
-const MENU_FILTERED_CLASS = "iitm-filtered";
-const MENU_FILTER_BOX_ID = "iitm-menu-filter-box";
 
 /** Adds (once) the styles for headings and the filter box. */
 function applyMenuGroupStyle() {

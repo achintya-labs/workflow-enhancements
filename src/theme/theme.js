@@ -10,13 +10,6 @@
  * order listed in manifest.json and share one scope.
  */
 
-/** Local storage key holding the user's choice: "dark" or "light". */
-const THEME_STORAGE_KEY = "iitm-theme";
-/** Class on <html> that turns dark mode on. */
-const THEME_CLASS = "iitm-dark";
-/** Id of the switch in the top bar. */
-const THEME_TOGGLE_ID = "iitm-theme-toggle";
-
 /** @returns {boolean} true if the page should be dark right now */
 function isDarkTheme() {
   let saved = null;

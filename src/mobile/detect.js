@@ -21,11 +21,6 @@ function isMobileDevice() {
 }
 
 /**
- * Our two stylesheets, in the order they should end up at the end of <head>.
- */
-const OUR_STYLE_IDS = ["width-fixes-style", "mobile-fixes-style"];
-
-/**
  * Moves our <style> elements to the very end of <head> once the page has
  * finished loading. Our script runs while the page is still loading, so our
  * CSS can be inserted before the portal's own stylesheets. Both use

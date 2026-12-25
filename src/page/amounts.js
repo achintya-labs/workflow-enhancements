@@ -7,9 +7,6 @@
  * order listed in manifest.json and share one scope.
  */
 
-/** Payment History page path (the portal spells it "Histroy"). */
-const PAYMENT_HISTORY_PATH = "/student/paymenthistroy.aspx";
-
 /**
  * Formats a plain number with Indian grouping and two decimals.
  * @param {string} digits Text such as "111350" or "111350.5".

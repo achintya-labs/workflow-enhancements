@@ -10,16 +10,6 @@
  * order listed in manifest.json and share one scope.
  */
 
-/** Address of the login page. */
-const LOGIN_URL = "https://workflow.iitm.ac.in/student/";
-/** Session-storage key holding the page the user was on when logged out. */
-const RETURN_URL_KEY = "iitm-return-url";
-/** Session-storage key and window (ms) for the loop guard, see justRedirectedFromHere. */
-const RETURN_GUARD_KEY = "iitm-redirect-guard";
-const RETURN_GUARD_MS = 2 * 60 * 1000;
-/** How long to wait after the page loads before deciding it is blank (ms). */
-const BLANK_PAGE_GRACE_MS = 1500;
-
 /**
  * True if this is a portal page that should have a menu or top bar but
  * has neither. Our own additions (e.g. the footer) don't count.

@@ -83,3 +83,73 @@ let redirectTriggered = false;
 
 /** Id of the "Current Registration" entry added to the side menu. */
 const CURRENT_REGISTRATION_ITEM_ID = "iitm-current-registration";
+
+// ---------------------------------------------------------------------------
+// Constants moved here from the individual files (names, keys and timings)
+// ---------------------------------------------------------------------------
+
+// From src/core/sessionRedirect.js
+/** Address of the login page. */
+const LOGIN_URL = "https://workflow.iitm.ac.in/student/";
+/** Session-storage key holding the page the user was on when logged out. */
+const RETURN_URL_KEY = "iitm-return-url";
+/** Session-storage key for the loop guard, see justRedirectedFromHere. */
+const RETURN_GUARD_KEY = "iitm-redirect-guard";
+/** How long (ms) the loop guard stays active after a redirect. */
+const RETURN_GUARD_MS = 2 * 60 * 1000;
+/** How long to wait after the page loads before deciding it is blank (ms). */
+const BLANK_PAGE_GRACE_MS = 1500;
+
+// From src/page/nptelFrame.js
+/** Path of the frame's page, lowercase. */
+const NPTEL_FRAME_PATH = "/student/nptelcoursesdetails.aspx";
+
+// From src/page/amounts.js
+/** Payment History page path (the portal spells it "Histroy"). */
+const PAYMENT_HISTORY_PATH = "/student/paymenthistroy.aspx";
+
+// From src/layout/sessionTimer.js
+/** Id of the session counter element in the top bar. */
+const SESSION_TIMER_ID = "iitm-session-timer";
+/** Local storage key holding the latest deadline seen by any tab. */
+const SESSION_DEADLINE_KEY = "iitm-session-deadline";
+
+// From src/layout/menuGroups.js
+/** Entries kept at the top, outside any group (by the id of their <li>). */
+const MENU_TOP_IDS = [CURRENT_REGISTRATION_ITEM_ID, "ctl00_UlTaskStatus"];
+/** Entry shown last, in the "Other" group. */
+const MENU_LAST_ID = "ctl00_UIMobilevaliation";
+/** Class of the non-clickable group headings in the menu. */
+const MENU_HEADING_CLASS = "iitm-menu-heading";
+/** Class of menu entries hidden by the filter box. */
+const MENU_FILTERED_CLASS = "iitm-filtered";
+/** Id of the menu filter text box. */
+const MENU_FILTER_BOX_ID = "iitm-menu-filter-box";
+
+// From src/mobile/detect.js
+/** Ids of our two stylesheets, in the order they should end up at the end of <head>. */
+const OUR_STYLE_IDS = ["width-fixes-style", "mobile-fixes-style"];
+
+// From src/layout/font.js
+/** Font stack: Inter first, then the system's own UI font if it cannot load. */
+const FONT_STACK = '"Inter", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
+
+// From src/layout/pageTitle.js
+/** Id of the title this file adds. */
+const PAGE_TITLE_ID = "iitm-page-title";
+
+// From src/timetable/timetableImage.js
+/** Picture pixels per screen pixel (3 keeps text sharp when zoomed or printed). */
+const TT_IMAGE_SCALE = 3;
+
+// From src/theme/theme.js
+/** Local storage key holding the user's choice: "dark" or "light". */
+const THEME_STORAGE_KEY = "iitm-theme";
+/** Class on <html> that turns dark mode on. */
+const THEME_CLASS = "iitm-dark";
+/** Id of the switch in the top bar. */
+const THEME_TOGGLE_ID = "iitm-theme-toggle";
+
+// From src/timetable/timetableData.js
+/** Local storage key of earlier versions, which saved the timetable; cleared on load. */
+const TT_OLD_STORAGE_KEY = "iitm-timetable-v1";

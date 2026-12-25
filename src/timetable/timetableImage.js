@@ -6,9 +6,6 @@
  * order listed in manifest.json and share one scope.
  */
 
-/** Picture pixels per screen pixel (3 keeps text sharp when zoomed or printed). */
-const TT_IMAGE_SCALE = 3;
-
 /** Splits text into lines no wider than `width`, breaking at spaces. */
 function ttWrapText(ctx, text, width) {
   const lines = [];

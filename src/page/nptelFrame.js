@@ -11,9 +11,6 @@
  * order listed in manifest.json and share one scope.
  */
 
-/** Path of the frame's page, lowercase. */
-const NPTEL_FRAME_PATH = "/student/nptelcoursesdetails.aspx";
-
 /** Adds (once) the rule that hides the credit bar while the course list is empty. */
 function applyNptelFrameFix() {
   if (currentPathLower() !== NPTEL_FRAME_PATH) return;
