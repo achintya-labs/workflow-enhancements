@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Blue of the extension icon's background -->
+    <color name="ic_launcher_background">#0d5c9e</color>
+</resources>

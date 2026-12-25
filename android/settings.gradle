@@ -1,0 +1,10 @@
+// Android wrapper app: one WebView that loads the portal and runs the same
+// content scripts as the browser extension (see ../README.md, "Android app").
+pluginManagement {
+    repositories { google(); mavenCentral() }
+}
+dependencyResolutionManagement {
+    repositories { google(); mavenCentral() }
+}
+rootProject.name = "workflow-enhancements-android"
+include ":app"

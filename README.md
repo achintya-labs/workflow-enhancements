@@ -31,6 +31,10 @@ The extension only runs on `workflow.iitm.ac.in`. It collects no data and sends 
 
   The browser may show a "developer mode extensions" notice at startup. That is expected for extensions installed this way. To run straight from a clone of this repo instead, choose the repo folder in step 3; the browser warns about the unused `browser_specific_settings` key, which is harmless.
 
+## Android app (work in progress)
+
+`android/` holds a minimal Android app: one WebView that opens the portal with a Firefox user agent and runs the same content scripts as the extension (read from `manifest.json`, so there is one copy of the code). There is no CI build or release for it yet. To try it, open `android/` in Android Studio and run it on a device. File exports are saved to the phone's Downloads folder, and the timetable's Print button opens Android's print dialog (which can save a PDF); both work through a small script, `android/app/src/main/assets/shim.js`. Not handled yet: file uploads and an app icon. The folder is left out of the Firefox and Chromium release packages.
+
 ## Project layout
 
 The content script is split into small files under `src/`. They share one scope and load in the order listed in `manifest.json`; `main.js` runs everything last.

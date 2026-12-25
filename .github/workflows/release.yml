@@ -23,7 +23,7 @@ permissions:
 
 env:
   # Files that are not part of the extension
-  IGNORE_FILES: ".github/** .gitignore README.md web-ext-artifacts/** release-files/** temp icon.svg"
+  IGNORE_FILES: ".github/** .gitignore README.md web-ext-artifacts/** release-files/** temp icon.svg android/**"
 
 jobs:
   store:
@@ -187,7 +187,7 @@ jobs:
           mkdir -p release-files
           zip -r "release-files/workflow-enhancements-$version.zip" . \
             -x ".github/*" ".gitignore" "README.md" "web-ext-artifacts/*" \
-               "release-files/*" "temp/*" "icon.svg" "manifest.tmp" "_metadata/*"
+               "release-files/*" "temp/*" "icon.svg" "manifest.tmp" "_metadata/*" "android/*"
 
       - name: Add zip to the GitHub release
         env:

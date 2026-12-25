@@ -1,0 +1,4 @@
+// Android Gradle Plugin version; the only thing the root project sets.
+plugins {
+    id "com.android.application" version "8.5.2" apply false
+}

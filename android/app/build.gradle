@@ -1,0 +1,46 @@
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace "dev.arstuff.workflowenhancements"
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "dev.arstuff.workflowenhancements"
+        // 29: files can be saved to Downloads without a storage permission
+        minSdk 29
+        // 34, not newer: 35 forces edge-to-edge drawing, which this plain
+        // WebView layout does not handle
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    // The extension's own files are the app's assets, so the scripts exist
+    // once, in the repository root, and are never copied by hand. The second
+    // folder holds the app's own file (shim.js)
+    sourceSets.main.assets.srcDirs = ["$buildDir/extension", "src/main/assets"]
+}
+
+dependencies {
+    // WebViewCompat.addDocumentStartJavaScript (run scripts before the page's own)
+    implementation "androidx.webkit:webkit:1.12.1"
+    // Pull-down-to-reload gesture
+    implementation "androidx.swiperefreshlayout:swiperefreshlayout:1.1.0"
+}
+
+// Copies the extension files into the app's assets before every build. The
+// app reads manifest.json at run time to learn the script order.
+tasks.register("copyExtension", Copy) {
+    from("../../manifest.json")
+    from("../../src") { into "src" }
+    from("../../fonts") { into "fonts" }
+    into "$buildDir/extension"
+}
+preBuild.dependsOn "copyExtension"
